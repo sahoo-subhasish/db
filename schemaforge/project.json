@@ -1,0 +1,959 @@
+{
+  "format": "universal-db-modeler-project",
+  "formatVersion": 2,
+  "project": {
+    "id": "prj_56fd52b0_3",
+    "name": "APJ-APP",
+    "databaseType": "mongodb",
+    "schemaVersion": 1,
+    "schema": {
+      "id": "prj_4a811001_2",
+      "name": "APJ-APP",
+      "description": "",
+      "collections": [
+        {
+          "id": "col_5d402853_9",
+          "name": "Student",
+          "description": "",
+          "fields": [
+            {
+              "id": "fld_fbde1cd2_8",
+              "name": "_id",
+              "required": true,
+              "unique": true,
+              "description": "Primary document identifier",
+              "metadata": {
+                "isPrimaryKey": true
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_2b3dd7e2_a",
+              "name": "fullName",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "trim": true
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_95af63ea_b",
+              "name": "regNumber",
+              "required": true,
+              "unique": true,
+              "mongoose": {
+                "typeOverride": "Number",
+                "index": true
+              },
+              "metadata": {},
+              "bsonType": "Long"
+            },
+            {
+              "id": "fld_d385f78c_c",
+              "name": "bed",
+              "required": true,
+              "unique": true,
+              "mongoose": {
+                "uppercase": true,
+                "enumValues": [
+                  "A",
+                  "B"
+                ]
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_3d6a8a9f_d",
+              "name": "role",
+              "required": true,
+              "unique": false,
+              "defaultValue": "general",
+              "mongoose": {
+                "trim": true,
+                "lowercase": true,
+                "enumValues": [
+                  "general",
+                  "committee-member"
+                ]
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_2e7a8438_e",
+              "name": "program",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "trim": true,
+                "uppercase": true
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_32466451_f",
+              "name": "academicYear",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Int"
+            },
+            {
+              "id": "fld_1d482020_g",
+              "name": "branch",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "uppercase": true
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_43fd6f73_h",
+              "name": "present",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Boolean"
+            },
+            {
+              "id": "fld_047a59fb_v",
+              "name": "roomNumber",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "index": true
+              },
+              "metadata": {},
+              "bsonType": "Int"
+            },
+            {
+              "id": "fld_dc1efdfd_1h",
+              "name": "password",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_a8592a8d_1i",
+              "name": "referenceToken",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_36e0b012_1m",
+              "name": "contactNumber",
+              "required": true,
+              "unique": true,
+              "mongoose": {
+                "index": true
+              },
+              "metadata": {},
+              "bsonType": "Long"
+            },
+            {
+              "id": "fld_1ce0cb81_1n",
+              "name": "parentNumber",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Long"
+            },
+            {
+              "id": "fld_01444f1f_1u",
+              "name": "birthdate",
+              "required": false,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Date"
+            }
+          ],
+          "indexes": [],
+          "options": {
+            "validationLevel": "strict",
+            "validationAction": "error",
+            "additionalProperties": true
+          },
+          "mongooseOptions": {
+            "timestamps": true
+          }
+        },
+        {
+          "id": "col_5741d0a0_j",
+          "name": "Mess",
+          "description": "",
+          "fields": [
+            {
+              "id": "fld_b2538c12_i",
+              "name": "_id",
+              "required": true,
+              "unique": true,
+              "description": "Primary document identifier",
+              "metadata": {
+                "isPrimaryKey": true
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_d41ff3eb_l",
+              "name": "studentId",
+              "required": true,
+              "unique": false,
+              "description": "Reference to Student._id",
+              "reference": {
+                "collectionId": "col_5d402853_9",
+                "fieldId": "fld_fbde1cd2_8",
+                "relationshipId": "rel_27a7b96a_k"
+              },
+              "metadata": {
+                "isGeneratedByRelationship": true,
+                "notes": "MongoDB does not enforce relational foreign-key constraints."
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_1b5fb4c3_m",
+              "name": "meal",
+              "required": false,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Array",
+              "arrayConfig": {
+                "itemType": "Object",
+                "itemFields": [
+                  {
+                    "id": "fld_ff65f8ac_q",
+                    "name": "breakfast",
+                    "required": true,
+                    "unique": false,
+                    "defaultValue": "false",
+                    "metadata": {},
+                    "bsonType": "Boolean"
+                  },
+                  {
+                    "id": "fld_2db67903_r",
+                    "name": "lunch",
+                    "required": true,
+                    "unique": false,
+                    "defaultValue": "false",
+                    "metadata": {},
+                    "bsonType": "Boolean"
+                  },
+                  {
+                    "id": "fld_c8783bcf_s",
+                    "name": "dinner",
+                    "required": true,
+                    "unique": false,
+                    "defaultValue": "false",
+                    "metadata": {},
+                    "bsonType": "Boolean"
+                  },
+                  {
+                    "id": "fld_76dffecb_t",
+                    "name": "date",
+                    "required": true,
+                    "unique": false,
+                    "metadata": {},
+                    "bsonType": "Date"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fld_819e220c_u",
+              "name": "bill",
+              "required": true,
+              "unique": false,
+              "defaultValue": "0",
+              "metadata": {},
+              "bsonType": "Int"
+            },
+            {
+              "id": "fld_48b4d418_1o",
+              "name": "ratings",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Array",
+              "arrayConfig": {
+                "itemType": "Object",
+                "itemFields": [
+                  {
+                    "id": "fld_b639f09a_1p",
+                    "name": "breakfast",
+                    "required": true,
+                    "unique": false,
+                    "mongoose": {
+                      "min": "1",
+                      "max": "5",
+                      "enumValues": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                      ]
+                    },
+                    "metadata": {},
+                    "bsonType": "Int"
+                  },
+                  {
+                    "id": "fld_c5d62f85_1q",
+                    "name": "lunch",
+                    "required": true,
+                    "unique": false,
+                    "mongoose": {
+                      "min": "1",
+                      "max": "5",
+                      "enumValues": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                      ]
+                    },
+                    "metadata": {},
+                    "bsonType": "Int"
+                  },
+                  {
+                    "id": "fld_ffd319db_1r",
+                    "name": "dinner",
+                    "required": true,
+                    "unique": false,
+                    "mongoose": {
+                      "min": "1",
+                      "max": "5",
+                      "enumValues": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                      ]
+                    },
+                    "metadata": {},
+                    "bsonType": "Int"
+                  },
+                  {
+                    "id": "fld_62f61494_1s",
+                    "name": "date",
+                    "required": true,
+                    "unique": false,
+                    "metadata": {},
+                    "bsonType": "Date"
+                  },
+                  {
+                    "id": "fld_c150e037_1t",
+                    "name": "comment",
+                    "required": false,
+                    "unique": false,
+                    "mongoose": {},
+                    "metadata": {},
+                    "bsonType": "String"
+                  }
+                ]
+              }
+            }
+          ],
+          "indexes": [],
+          "options": {
+            "validationLevel": "strict",
+            "validationAction": "error",
+            "additionalProperties": true
+          },
+          "mongooseOptions": {
+            "timestamps": true
+          }
+        },
+        {
+          "id": "col_c8204755_x",
+          "name": "Concern",
+          "description": "",
+          "fields": [
+            {
+              "id": "fld_6f8c2822_w",
+              "name": "_id",
+              "required": true,
+              "unique": true,
+              "description": "Primary document identifier",
+              "metadata": {
+                "isPrimaryKey": true
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_ba1eb661_z",
+              "name": "studentId",
+              "required": true,
+              "unique": false,
+              "description": "Reference to Student._id",
+              "reference": {
+                "collectionId": "col_5d402853_9",
+                "fieldId": "fld_fbde1cd2_8",
+                "relationshipId": "rel_3760fc74_y"
+              },
+              "metadata": {
+                "isGeneratedByRelationship": true,
+                "notes": "MongoDB does not enforce relational foreign-key constraints."
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_8ce59af7_10",
+              "name": "complaint",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_39eed012_11",
+              "name": "complaintDate",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Date"
+            },
+            {
+              "id": "fld_93a7c985_12",
+              "name": "status",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "enumValues": [
+                  "pending",
+                  "forwarded",
+                  "resolved",
+                  "rejected"
+                ]
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_08fdc24f_13",
+              "name": "subject",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "index": true,
+                "enumValues": [
+                  "electricity",
+                  "mess",
+                  "antiragging",
+                  "plumbing",
+                  "hygiene",
+                  "sports",
+                  "cultural",
+                  "antidrug"
+                ]
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_b8c67e4b_2",
+              "name": "image",
+              "required": false,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            }
+          ],
+          "indexes": [],
+          "options": {
+            "validationLevel": "strict",
+            "validationAction": "error",
+            "additionalProperties": true
+          },
+          "mongooseOptions": {
+            "timestamps": true
+          }
+        },
+        {
+          "id": "col_7df1ed8d_15",
+          "name": "Notice",
+          "description": "",
+          "fields": [
+            {
+              "id": "fld_f0611841_14",
+              "name": "_id",
+              "required": true,
+              "unique": true,
+              "description": "Primary document identifier",
+              "metadata": {
+                "isPrimaryKey": true
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_af5151c3_16",
+              "name": "notice",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_829266d1_17",
+              "name": "noticeDate",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Date"
+            },
+            {
+              "id": "fld_35965e5a_1g",
+              "name": "adminId",
+              "required": true,
+              "unique": false,
+              "description": "Reference to Admin._id",
+              "reference": {
+                "collectionId": "col_69c50854_1b",
+                "fieldId": "fld_950e09f1_1a",
+                "relationshipId": "rel_99ba51d4_1f"
+              },
+              "metadata": {
+                "isGeneratedByRelationship": true,
+                "notes": "MongoDB does not enforce relational foreign-key constraints."
+              },
+              "bsonType": "ObjectId"
+            }
+          ],
+          "indexes": [],
+          "options": {
+            "validationLevel": "strict",
+            "validationAction": "error",
+            "additionalProperties": true
+          },
+          "mongooseOptions": {
+            "timestamps": true
+          }
+        },
+        {
+          "id": "col_69c50854_1b",
+          "name": "Admin",
+          "description": "",
+          "fields": [
+            {
+              "id": "fld_950e09f1_1a",
+              "name": "_id",
+              "required": true,
+              "unique": true,
+              "description": "Primary document identifier",
+              "metadata": {
+                "isPrimaryKey": true
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_9823e28a_1c",
+              "name": "adminName",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "trim": true
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_d5c93a5d_1d",
+              "name": "role",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "trim": true
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_0b7681a0_1j",
+              "name": "password",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_5471e08a_1k",
+              "name": "referenceToken",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_8b56d99e_1l",
+              "name": "contactNumber",
+              "required": true,
+              "unique": true,
+              "mongoose": {
+                "index": true
+              },
+              "metadata": {},
+              "bsonType": "Long"
+            }
+          ],
+          "indexes": [],
+          "options": {
+            "validationLevel": "strict",
+            "validationAction": "error",
+            "additionalProperties": true
+          },
+          "mongooseOptions": {
+            "timestamps": true
+          }
+        },
+        {
+          "id": "col_65821dcb_1x",
+          "name": "messMenu",
+          "description": "",
+          "fields": [
+            {
+              "id": "fld_1c60b6ce_1w",
+              "name": "_id",
+              "required": true,
+              "unique": true,
+              "description": "Primary document identifier",
+              "metadata": {
+                "isPrimaryKey": true
+              },
+              "bsonType": "ObjectId"
+            },
+            {
+              "id": "fld_29a89516_1y",
+              "name": "day",
+              "required": true,
+              "unique": false,
+              "mongoose": {
+                "enumValues": [
+                  "Sunday",
+                  "Monday",
+                  "Tuesday",
+                  "Wednessday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday"
+                ]
+              },
+              "metadata": {},
+              "bsonType": "String"
+            },
+            {
+              "id": "fld_189ae2bd_1z",
+              "name": "breakfast",
+              "required": true,
+              "unique": false,
+              "metadata": {},
+              "bsonType": "Object",
+              "fields": [
+                {
+                  "id": "fld_640be339_20",
+                  "name": "items",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {},
+                  "bsonType": "Array",
+                  "arrayConfig": {
+                    "itemType": "String"
+                  }
+                },
+                {
+                  "id": "fld_5df2d803_21",
+                  "name": "startTime",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {},
+                  "bsonType": "Timestamp"
+                },
+                {
+                  "id": "fld_1f50aa94_23",
+                  "name": "endTime",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {},
+                  "bsonType": "Timestamp"
+                }
+              ]
+            },
+            {
+              "id": "fld_cf073f3c_27",
+              "name": "lunch",
+              "required": true,
+              "unique": false,
+              "metadata": {
+                "isPrimaryKey": false
+              },
+              "bsonType": "Object",
+              "fields": [
+                {
+                  "id": "fld_156d3134_28",
+                  "name": "items",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {
+                    "isPrimaryKey": false
+                  },
+                  "bsonType": "Array",
+                  "arrayConfig": {
+                    "itemType": "String"
+                  }
+                },
+                {
+                  "id": "fld_a1848775_29",
+                  "name": "startTime",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {
+                    "isPrimaryKey": false
+                  },
+                  "bsonType": "Timestamp"
+                },
+                {
+                  "id": "fld_e446d6ef_2a",
+                  "name": "endTime",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {
+                    "isPrimaryKey": false
+                  },
+                  "bsonType": "Timestamp"
+                }
+              ]
+            },
+            {
+              "id": "fld_e68d50c3_2b",
+              "name": "dinner",
+              "required": true,
+              "unique": false,
+              "metadata": {
+                "isPrimaryKey": false
+              },
+              "bsonType": "Object",
+              "fields": [
+                {
+                  "id": "fld_18f5f719_2c",
+                  "name": "items",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {
+                    "isPrimaryKey": false
+                  },
+                  "bsonType": "Array",
+                  "arrayConfig": {
+                    "itemType": "String"
+                  }
+                },
+                {
+                  "id": "fld_01845ef8_2d",
+                  "name": "startTime",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {
+                    "isPrimaryKey": false
+                  },
+                  "bsonType": "Timestamp"
+                },
+                {
+                  "id": "fld_9a32b036_2e",
+                  "name": "endTime",
+                  "required": true,
+                  "unique": false,
+                  "metadata": {
+                    "isPrimaryKey": false
+                  },
+                  "bsonType": "Timestamp"
+                }
+              ]
+            }
+          ],
+          "indexes": [],
+          "options": {
+            "validationLevel": "strict",
+            "validationAction": "error",
+            "additionalProperties": true
+          },
+          "mongooseOptions": {
+            "timestamps": true
+          }
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel_27a7b96a_k",
+          "name": "Student → Mess",
+          "sourceCollectionId": "col_5d402853_9",
+          "targetCollectionId": "col_5741d0a0_j",
+          "cardinality": "one-to-many",
+          "strategy": "reference",
+          "sourceField": "studentId",
+          "targetField": "_id",
+          "sourceFieldId": "fld_d41ff3eb_l",
+          "targetFieldId": "fld_fbde1cd2_8",
+          "mandatory": true,
+          "metadata": {
+            "sourceCollectionName": "Student",
+            "targetCollectionName": "Mess",
+            "enforcesForeignKey": false
+          }
+        },
+        {
+          "id": "rel_3760fc74_y",
+          "name": "Student → Complaints",
+          "sourceCollectionId": "col_5d402853_9",
+          "targetCollectionId": "col_c8204755_x",
+          "cardinality": "one-to-many",
+          "strategy": "reference",
+          "sourceField": "studentId",
+          "targetField": "_id",
+          "sourceFieldId": "fld_ba1eb661_z",
+          "targetFieldId": "fld_fbde1cd2_8",
+          "mandatory": true,
+          "metadata": {
+            "sourceCollectionName": "Student",
+            "targetCollectionName": "Concern",
+            "enforcesForeignKey": false
+          }
+        },
+        {
+          "id": "rel_99ba51d4_1f",
+          "name": "Admin → Notice",
+          "sourceCollectionId": "col_69c50854_1b",
+          "targetCollectionId": "col_7df1ed8d_15",
+          "cardinality": "one-to-many",
+          "strategy": "reference",
+          "sourceField": "adminId",
+          "targetField": "_id",
+          "sourceFieldId": "fld_35965e5a_1g",
+          "targetFieldId": "fld_950e09f1_1a",
+          "mandatory": true,
+          "metadata": {
+            "sourceCollectionName": "Admin",
+            "targetCollectionName": "Notice",
+            "enforcesForeignKey": false
+          }
+        }
+      ],
+      "metadata": {
+        "version": "1.0.0",
+        "createdAt": "2026-12-20T18:43:23.075Z",
+        "updatedAt": "2026-12-20T20:42:27.598Z",
+        "dialect": "mongodb"
+      }
+    },
+    "layout": {
+      "nodes": {
+        "col_5d402853_9": {
+          "x": 130,
+          "y": -320
+        },
+        "col_5741d0a0_j": {
+          "x": 540,
+          "y": -524
+        },
+        "col_c8204755_x": {
+          "x": 543,
+          "y": 21
+        },
+        "col_7df1ed8d_15": {
+          "x": 1082,
+          "y": -145
+        },
+        "col_69c50854_1b": {
+          "x": 874,
+          "y": -499
+        },
+        "col_65821dcb_1x": {
+          "x": 1395,
+          "y": -386
+        }
+      },
+      "viewport": {
+        "x": -7.0735107798358285,
+        "y": 336.8129190444596,
+        "zoom": 0.6277862159999562
+      }
+    },
+    "diagrams": [
+      {
+        "id": "dgm_cc30bfdf_4",
+        "name": "Main Diagram",
+        "description": "Default project diagram",
+        "createdAt": "2026-12-20T18:43:23.075Z",
+        "updatedAt": "2026-12-31T21:08:11.305Z",
+        "entityIds": [
+          "col_5d402853_9",
+          "col_5741d0a0_j",
+          "col_c8204755_x",
+          "col_7df1ed8d_15",
+          "col_69c50854_1b",
+          "col_65821dcb_1x"
+        ],
+        "layout": {
+          "nodes": {
+            "col_5d402853_9": {
+              "x": 130,
+              "y": -320
+            },
+            "col_5741d0a0_j": {
+              "x": 540,
+              "y": -524
+            },
+            "col_c8204755_x": {
+              "x": 543,
+              "y": 21
+            },
+            "col_7df1ed8d_15": {
+              "x": 1082,
+              "y": -145
+            },
+            "col_69c50854_1b": {
+              "x": 874,
+              "y": -499
+            },
+            "col_65821dcb_1x": {
+              "x": 1395,
+              "y": -386
+            }
+          },
+          "viewport": {
+            "x": -7.0735107798358285,
+            "y": 336.8129190444596,
+            "zoom": 0.6277862159999562
+          }
+        },
+        "settings": {
+          "showGrid": true,
+          "gridSize": 20,
+          "snapToGrid": false,
+          "showAlignmentGuides": true,
+          "showMinimap": false,
+          "showRelationshipLabels": true,
+          "relationshipNotation": "short",
+          "nodeDensity": "expanded",
+          "direction": "LR",
+          "visibleMetadataKeys": []
+        },
+        "groups": [],
+        "annotations": [],
+        "nodeStyles": {},
+        "relationshipStyles": {},
+        "isDefault": true
+      }
+    ],
+    "activeDiagramId": "dgm_cc30bfdf_4",
+    "createdAt": "2026-12-20T18:43:23.075Z",
+    "updatedAt": "2026-12-31T21:08:11.305Z"
+  }
+}
